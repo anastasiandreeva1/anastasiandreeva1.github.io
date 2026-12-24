@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анастасия Андреева — Технический специалист онлайн-школ</title>
+    
+    <!-- Встроенный SVG-фавикон: белая галочка в зелёном скруглённом квадрате -->
+    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2315803D'/><path d='M25 50 L45 70 L75 30' stroke='%23FFFFFF' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#FFFFFF',
+                        'card-bg': '#F6F9F7',
+                        'text-dark': '#111827',
+                        'border-light': '#E2E8F0',
+                        'accent-green': '#15803D',
+                        'hover-green': '#F0FDF4',
+                    },
+                    fontFamily: {
+                        'manrope': ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        .glow-effect {
+            background: radial-gradient(circle at 50% 50%, rgba(22, 163, 74, 0.28) 0%, transparent 70%);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .accordion-content.active {
+            max-height: 500px;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+        
+        .principle-card:hover {
+            border-color: #15803D;
+            background-color: #F0FDF4;
+        }
+
+        .calculator-option:hover {
+            border-color: #15803D;
+            background-color: #F0FDF4;
+        }
+    </style>
+</head>
+<body class="bg-primary-bg text-text-dark">
+    
+    <!-- Header -->
+    <header class="border-b border-border-light sticky top-0 bg-primary-bg z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-wider">АНАСТАСИЯ АНДРЕЕВА</div>
+            <nav class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#principles" class="hover:text-accent-green transition">Принципы</a>
+                <a href="#stages" class="hover:text-accent-green transition">Этапы</a>
+                <a href="#calculator" class="hover:text-accent-green transition">Калькулятор</a>
+                <a href="#contacts" class="hover:text-accent-green transition">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-24 md:py-32">
+        <!-- Glow Effect -->
+        <div class="absolute inset-0 glow-effect pointer-events-none"></div>
+        
+        <!-- Decorative Circle -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-20">
+            <svg viewBox="0 0 600 600" class="w-full h-full">
+                <circle cx="300" cy="300" r="280" fill="none" stroke="#15803D" stroke-width="1"/>
+                <circle cx="300" cy="300" r="200" fill="none" stroke="#15803D" stroke-width="1"/>
+                <circle cx="300" cy="300" r="120" fill="none" stroke="#15803D" stroke-width="1"/>
+                <line x1="300" y1="20" x2="300" y2="580" stroke="#15803D" stroke-width="1"/>
+                <line x1="20" y1="300" x2="580" y2="300" stroke="#15803D" stroke-width="1"/>
+                <line x1="100" y1="100" x2="500" y2="500" stroke="#15803D" stroke-width="1"/>
+                <line x1="500" y1="100" x2="100" y2="500" stroke="#15803D" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Column: Text and Buttons -->
+                <div>
+                    <h1 class="text-5xl md:text-7xl font-bold uppercase leading-tight mb-8">
+                        ТЕХНИЧЕСКИЙ<br>
+                        <span class="ml-8">СПЕЦИАЛИСТ</span><br>
+                        <span class="ml-16">ОНЛАЙН-ШКОЛ</span>
+                    </h1>
+                    <!-- <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mb-8 leading-relaxed">
+                        Закрываю всю «подкапотку» онлайн-школ, блогов и запусков (GetCourse, Salebot). Опыт разработки 5 лет: где конструкторы упираются в ограничения, я просто допишу скрипт.
+                    </p> -->
+                    <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mb-8 leading-relaxed">
+                        Закрываю всю «подкапотку» онлайн-школ и запусков: боты, лендинги, GetCourse и интеграции. Опыт разработки 5 лет — где конструкторы упираются в ограничения, я просто допишу скрипт.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <a href="#calculator" class="px-8 py-4 bg-accent-green text-primary-bg rounded-md hover:bg-green-700 transition font-medium">
+                            Рассчитать стоимость
+                        </a>
+                        <a href="https://t.me/anastasiandreeva1" target="_blank" class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
+                            Написать в Telegram
+                        </a>
+                    </div>
+                    <!-- Badge -->
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 font-medium">
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Самозанятая
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Договор и чеки для ИП/ООО
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Без душного сленга
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Photo -->
+                <div class="hidden lg:flex justify-center">
+                    <!-- Положите файл photo.jpg рядом с index.html -->
+                    <div class="relative">
+                        <img src="foto.png" alt="Анастасия Андреева" 
+                            class="w-96 h-[28rem] object-cover rounded-2xl shadow-2xl">
+                    </div>
+                </div>
+
+                <!-- Mobile Photo -->
+                <div class="lg:hidden flex justify-center mt-8">
+                    <!-- Положите файл photo.jpg рядом с index.html -->
+                    <img src="foto.png" alt="Анастасия Андреева" 
+                        class="w-80 h-80 object-cover rounded-2xl shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles Section -->
+    <section id="principles" class="py-24 bg-card-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold uppercase mb-16">ПРИНЦИПЫ РАБОТЫ</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="principle-card bg-primary-bg border border-border-light rounded-md p-8 transition-all duration-300">
+                    <div class="text-6xl font-bold text-accent-green mb-4">01</div>
+                    <h3 class="text-xl font-semibold mb-3">Прозрачность процессов и сроков</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Чёткие этапы, регулярные отчёты и понятная коммуникация. Вы всегда знаете, на каком этапе находится ваш проект, и не переживаете, что специалист пропадёт перед запуском.
+                    </p>
+                </div>
+                <div class="principle-card bg-primary-bg border border-border-light rounded-md p-8 transition-all duration-300">
+                    <div class="text-6xl font-bold text-accent-green mb-4">02</div>
+                    <h3 class="text-xl font-semibold mb-3">Нет готового ТЗ — помогу собрать структуру</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Не нужно писать сложные инструкции. Достаточно голосового сообщения «хочу, чтобы тут нажимали и покупали» — я переведу идею на технический и соберу структуру.
+                    </p>
+                </div>
+                <div class="principle-card bg-primary-bg border border-border-light rounded-md p-8 transition-all duration-300">
+                    <div class="text-6xl font-bold text-accent-green mb-4">03</div>
+                    <h3 class="text-xl font-semibold mb-3">Архитектура без костылей, готовая к масштабированию</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Настраиваю систему так, чтобы она росла вместе с вашей школой. Никаких временных решений — систему легко дорабатывать и масштабировать.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stages Section -->
+    <section id="stages" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold uppercase mb-16">ЭТАПЫ РАБОТЫ</h2>
+            <div class="space-y-4">
+                <div class="accordion-item border border-border-light rounded-md overflow-hidden">
+                    <div class="accordion-header flex justify-between items-center p-6 cursor-pointer hover:bg-card-bg transition">
+                        <div class="flex items-center gap-6">
+                            <span class="text-4xl md:text-5xl font-bold text-accent-green">01</span>
+                            <h3 class="text-xl md:text-2xl font-semibold">Созвон-знакомство и аудит задачи</h3>
+                        </div>
+                        <span class="accordion-icon text-3xl font-light">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-6 border-t border-border-light">
+                            <p class="text-gray-600 leading-relaxed">
+                                Обсуждаем ваши цели, текущую ситуацию и задачи. Провожу аудит существующей инфраструктуры (если есть) и определяю оптимальный путь реализации. Бесплатно и без обязательств.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-border-light rounded-md overflow-hidden">
+                    <div class="accordion-header flex justify-between items-center p-6 cursor-pointer hover:bg-card-bg transition">
+                        <div class="flex items-center gap-6">
+                            <span class="text-4xl md:text-5xl font-bold text-accent-green">02</span>
+                            <h3 class="text-xl md:text-2xl font-semibold">Составление ТЗ и расчёт стоимости</h3>
+                        </div>
+                        <span class="accordion-icon text-3xl font-light">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-6 border-t border-border-light">
+                            <p class="text-gray-600 leading-relaxed">
+                                На основе обсуждения составляю подробное техническое задание с описанием всех этапов, сроков и стоимости. Вы получаете прозрачную смету и понимание того, что именно будет сделано.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-border-light rounded-md overflow-hidden">
+                    <div class="accordion-header flex justify-between items-center p-6 cursor-pointer hover:bg-card-bg transition">
+                        <div class="flex items-center gap-6">
+                            <span class="text-4xl md:text-5xl font-bold text-accent-green">03</span>
+                            <h3 class="text-xl md:text-2xl font-semibold">Сборка и настройка (GetCourse / Salebot)</h3>
+                        </div>
+                        <span class="accordion-icon text-3xl font-light">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-6 border-t border-border-light">
+                            <p class="text-gray-600 leading-relaxed">
+                                Выполняю все технические работы: настройка GetCourse, создание чат-ботов и воронок в Salebot, интеграция платёжных систем, настройка доменов и почты. Регулярно показываю промежуточные результаты.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-border-light rounded-md overflow-hidden">
+                    <div class="accordion-header flex justify-between items-center p-6 cursor-pointer hover:bg-card-bg transition">
+                        <div class="flex items-center gap-6">
+                            <span class="text-4xl md:text-5xl font-bold text-accent-green">04</span>
+                            <h3 class="text-xl md:text-2xl font-semibold">Тестирование, запуск и запись видеоинструкций</h3>
+                        </div>
+                        <span class="accordion-icon text-3xl font-light">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-6 border-t border-border-light">
+                            <p class="text-gray-600 leading-relaxed">
+                                Тщательно тестирую все процессы перед запуском. После успешного запуска записываю видеоинструкции по использованию системы, чтобы вы могли самостоятельно управлять школой. Также обеспечиваю поддержку в период адаптации.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="py-24 bg-card-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold uppercase mb-16">КАЛЬКУЛЯТОР СТОИМОСТИ</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Calculator Form -->
+                <div class="space-y-6">
+                    <!-- Step 1: Categories -->
+                    <div class="bg-primary-bg border border-border-light rounded-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Шаг 1. Выберите основную услугу</h3>
+                        <div id="categories" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Step 2: Additional Options -->
+                    <div class="bg-primary-bg border border-border-light rounded-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Шаг 2. Дополнительные опции</h3>
+                        <div id="options" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Step 3: Discounts -->
+                    <div class="bg-primary-bg border border-border-light rounded-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Шаг 3. Скидки</h3>
+                        <div id="discounts" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- Summary and Form -->
+                <div class="space-y-6">
+                    <!-- Summary -->
+                    <div class="bg-primary-bg border border-border-light rounded-md p-6 sticky top-24">
+                        <h3 class="text-xl font-semibold mb-4">Ваша заявка</h3>
+                        
+                        <div id="summary" class="space-y-3 mb-6">
+                            <p class="text-gray-500 text-sm">Выберите услуги для расчёта</p>
+                        </div>
+
+                        <div class="border-t border-border-light pt-4 mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600">Базовая стоимость:</span>
+                                <span id="basePrice" class="font-semibold">0 ₽</span>
+                            </div>
+                            <div id="discountDisplay" class="flex justify-between items-center mb-2 hidden">
+                                <span class="text-gray-600">Скидка:</span>
+                                <span id="discountAmount" class="font-semibold text-accent-green">-0 ₽</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xl font-bold">
+                                <span>Итого:</span>
+                                <span id="totalPrice" class="text-accent-green">0 ₽</span>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <input type="text" id="name" placeholder="Ваше имя" required
+                                    class="w-full px-4 py-3 border border-border-light rounded-md focus:outline-none focus:border-accent-green">
+                            </div>
+                            <div>
+                                <input type="text" id="contact" placeholder="Telegram / Телефон" required
+                                    class="w-full px-4 py-3 border border-border-light rounded-md focus:outline-none focus:border-accent-green">
+                            </div>
+                            <button type="submit" 
+                                class="w-full px-6 py-4 bg-accent-green text-primary-bg rounded-md hover:bg-green-700 transition font-medium">
+                                Отправить заявку
+                            </button>
+                        </form>
+
+                        <div id="successMessage" class="hidden mt-4 p-4 bg-green-50 border border-accent-green rounded-md text-accent-green text-center">
+                            ✓ Заявка успешно отправлена! Свяжусь с вами в ближайшее время.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="relative overflow-hidden py-24">
+        <!-- Glow Effect -->
+        <div class="absolute inset-0 glow-effect pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold uppercase leading-tight mb-8">
+                        КОНТАКТЫ<br>
+                        <span class="ml-8">НА СЛУЧАЙ, ЕСЛИ</span><br>
+                        <span class="ml-16">ОСТАЛИСЬ ВОПРОСЫ</span>
+                    </h2>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://t.me/anastasiandreeva1" target="_blank" 
+                            class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
+                            Telegram
+                        </a>
+                        <!-- <a href="https://wa.me/your_phone" target="_blank" 
+                            class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
+                            WhatsApp
+                        </a> -->
+                        <a href="mailto:anastasiandreevapro@gmail.com" 
+                            class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
+                            Почта
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <h3 class="text-3xl md:text-4xl font-bold uppercase leading-tight mb-8">
+                        ДАВАЙТЕ ЗАПУСТИМ<br>
+                        ВАШ ПРОЕКТ<br>
+                        НА НОВЫЙ УРОВЕНЬ!
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Scroll to top and Copyright -->
+            <div class="mt-16 pt-8 border-t border-border-light flex justify-between items-center">
+                <p class="text-sm text-gray-600">© ANASTASIA ANDREEVA 2026</p>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+                    class="w-12 h-12 border border-text-dark rounded-md flex items-center justify-center hover:bg-text-dark hover:text-primary-bg transition">
+                    ↑
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            categories: [
+                { id: 'getcourse', name: 'Настройка GetCourse под ключ', price: 15000 },
+                { id: 'salebot', name: 'Чат-бот / воронка в Salebot', price: 10000 },
+                { id: 'complex', name: 'Комплексный запуск GetCourse + Salebot', price: 22000 },
+                { id: 'audit', name: 'Разовая задача / Аудит и починка чужого бота', price: 4000 }
+            ],
+            options: [
+                { id: 'payment', name: 'Приём платежей Prodamus / ЮKassa', price: 3000 },
+                { id: 'domain', name: 'Домен, поддомен и почта', price: 2500 },
+                { id: 'ai', name: 'AI-ассистент или сложные таблицы', price: 4000 },
+                { id: 'landing', name: 'Мини-лендинг', price: 3500 }
+            ],
+            discounts: [
+                { id: 'review', name: 'Скидка 10% за отзыв после запуска', percent: 10 },
+                { id: 'portfolio', name: 'Скидка 15% как одному из первых клиентов в портфолио', percent: 15 }
+            ],
+            settings: {
+                web3formsKey: '62785fe3-92f4-46a0-86e4-1a361e4a3d8e',
+                tgBotToken: 'YOUR_TELEGRAM_BOT_TOKEN',
+                tgChatId: 'YOUR_TELEGRAM_CHAT_ID',
+            }
+        };
+
+        // State
+        let selectedCategory = null;
+        let selectedOptions = [];
+        let selectedDiscounts = [];
+
+        // Initialize Calculator
+        function initCalculator() {
+            renderCategories();
+            renderOptions();
+            renderDiscounts();
+            updateSummary();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = CONFIG.categories.map(cat => `
+                <label class="calculator-option flex items-center gap-3 p-3 border border-border-light rounded-md cursor-pointer transition-all duration-300">
+                    <input type="radio" name="category" value="${cat.id}" 
+                        class="w-5 h-5 text-accent-green focus:ring-accent-green">
+                    <span class="flex-1">${cat.name}</span>
+                    <span class="font-semibold">${cat.price.toLocaleString('ru-RU')} ₽</span>
+                </label>
+            `).join('');
+
+            container.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    selectedCategory = CONFIG.categories.find(c => c.id === e.target.value);
+                    updateSummary();
+                });
+            });
+        }
+
+        function renderOptions() {
+            const container = document.getElementById('options');
+            container.innerHTML = CONFIG.options.map(opt => `
+                <label class="calculator-option flex items-center gap-3 p-3 border border-border-light rounded-md cursor-pointer transition-all duration-300">
+                    <input type="checkbox" value="${opt.id}" 
+                        class="w-5 h-5 text-accent-green focus:ring-accent-green rounded">
+                    <span class="flex-1">${opt.name}</span>
+                    <span class="font-semibold">+${opt.price.toLocaleString('ru-RU')} ₽</span>
+                </label>
+            `).join('');
+
+            container.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const option = CONFIG.options.find(o => o.id === e.target.value);
+                    if (e.target.checked) {
+                        selectedOptions.push(option);
+                    } else {
+                        selectedOptions = selectedOptions.filter(o => o.id !== e.target.value);
+                    }
+                    updateSummary();
+                });
+            });
+        }
+
+        function renderDiscounts() {
+            const container = document.getElementById('discounts');
+            container.innerHTML = CONFIG.discounts.map(dis => `
+                <label class="calculator-option flex items-center gap-3 p-3 border border-border-light rounded-md cursor-pointer transition-all duration-300">
+                    <input type="checkbox" value="${dis.id}" 
+                        class="w-5 h-5 text-accent-green focus:ring-accent-green rounded">
+                    <span class="flex-1">${dis.name}</span>
+                    <span class="font-semibold text-accent-green">-${dis.percent}%</span>
+                </label>
+            `).join('');
+
+            container.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const discount = CONFIG.discounts.find(d => d.id === e.target.value);
+                    if (e.target.checked) {
+                        selectedDiscounts.push(discount);
+                    } else {
+                        selectedDiscounts = selectedDiscounts.filter(d => d.id !== e.target.value);
+                    }
+                    updateSummary();
+                });
+            });
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('summary');
+            const basePriceEl = document.getElementById('basePrice');
+            const discountDisplay = document.getElementById('discountDisplay');
+            const discountAmountEl = document.getElementById('discountAmount');
+            const totalPriceEl = document.getElementById('totalPrice');
+
+            // Calculate base price
+            let basePrice = 0;
+            let items = [];
+
+            if (selectedCategory) {
+                basePrice += selectedCategory.price;
+                items.push(selectedCategory.name);
+            }
+
+            selectedOptions.forEach(opt => {
+                basePrice += opt.price;
+                items.push(opt.name);
+            });
+
+            // Calculate discount
+            let totalDiscountPercent = 0;
+            selectedDiscounts.forEach(dis => {
+                totalDiscountPercent += dis.percent;
+            });
+
+            // Max discount is 25%
+            totalDiscountPercent = Math.min(totalDiscountPercent, 25);
+
+            const discountAmount = Math.round(basePrice * totalDiscountPercent / 100);
+            const totalPrice = basePrice - discountAmount;
+
+            // Update UI
+            if (items.length === 0) {
+                summary.innerHTML = '<p class="text-gray-500 text-sm">Выберите услуги для расчёта</p>';
+            } else {
+                summary.innerHTML = items.map(item => `
+                    <div class="flex items-start gap-2">
+                        <span class="text-accent-green">✓</span>
+                        <span class="text-sm">${item}</span>
+                    </div>
+                `).join('');
+            }
+
+            basePriceEl.textContent = basePrice.toLocaleString('ru-RU') + ' ₽';
+
+            if (totalDiscountPercent > 0) {
+                discountDisplay.classList.remove('hidden');
+                discountAmountEl.textContent = '-' + discountAmount.toLocaleString('ru-RU') + ' ₽ (' + totalDiscountPercent + '%)';
+            } else {
+                discountDisplay.classList.add('hidden');
+            }
+
+            totalPriceEl.textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const contact = document.getElementById('contact').value;
+
+            // Prepare message
+            let message = 'Новая заявка с сайта:\n\n';
+            message += `Имя: ${name}\n`;
+            message += `Контакт: ${contact}\n\n`;
+            message += 'Выбранные услуги:\n';
+
+            if (selectedCategory) {
+                message += `- ${selectedCategory.name} (${selectedCategory.price.toLocaleString('ru-RU')} ₽)\n`;
+            }
+
+            selectedOptions.forEach(opt => {
+                message += `- ${opt.name} (+${opt.price.toLocaleString('ru-RU')} ₽)\n`;
+            });
+
+            if (selectedDiscounts.length > 0) {
+                message += '\nСкидки:\n';
+                selectedDiscounts.forEach(dis => {
+                    message += `- ${dis.name}\n`;
+                });
+            }
+
+            const totalPrice = document.getElementById('totalPrice').textContent;
+            message += `\nИтого: ${totalPrice}`;
+
+            try {
+                // Send to Web3Forms
+                const web3formsData = {
+                    access_key: CONFIG.settings.web3formsKey,
+                    name: name,
+                    contact: contact,
+                    message: message
+                };
+
+                await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(web3formsData)
+                });
+
+                // Send to Telegram
+                // const telegramData = {
+                //     chat_id: CONFIG.settings.tgChatId,
+                //     text: message
+                // };
+
+                // await fetch(`https://api.telegram.org/bot${CONFIG.settings.tgBotToken}/sendMessage`, {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify(telegramData)
+                // });
+
+                // Show success message
+                document.getElementById('contactForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('contactForm').classList.remove('hidden');
+                    document.getElementById('successMessage').classList.add('hidden');
+                }, 3000);
+
+            } catch (error) {
+                console.error('Error sending form:', error);
+                alert('Произошла ошибка при отправке. Пожалуйста, свяжитесь со мной напрямую.');
+            }
+        });
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const content = item.querySelector('.accordion-content');
+                
+                item.classList.toggle('active');
+                content.classList.toggle('active');
+            });
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initCalculator);
+    </script>
+</body>
+</html>
