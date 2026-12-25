@@ -6,8 +6,8 @@
     <title>Анастасия Андреева — Технический специалист онлайн-школ</title>
     
     <!-- Встроенный SVG-фавикон: белая галочка в зелёном скруглённом квадрате -->
-    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2315803D'/><path d='M25 50 L45 70 L75 30' stroke='%23FFFFFF' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-    
+    <!-- <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2315803D'/><path d='M25 50 L45 70 L75 30' stroke='%23FFFFFF' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"> -->
+    <link rel="icon" href="favicon.png" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,19 +70,69 @@
     </style>
 </head>
 <body class="bg-primary-bg text-text-dark">
-    
-    <!-- Header -->
-    <header class="border-b border-border-light sticky top-0 bg-primary-bg z-50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-            <div class="text-xl font-bold tracking-wider">АНАСТАСИЯ АНДРЕЕВА</div>
-            <nav class="hidden md:flex gap-8 text-sm font-medium">
-                <a href="#principles" class="hover:text-accent-green transition">Принципы</a>
-                <a href="#stages" class="hover:text-accent-green transition">Этапы</a>
-                <a href="#calculator" class="hover:text-accent-green transition">Калькулятор</a>
-                <a href="#contacts" class="hover:text-accent-green transition">Контакты</a>
-            </nav>
+<!-- Header -->
+<header class="border-b border-border-light sticky top-0 bg-primary-bg z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-4">
+        <a href="#" class="flex items-center gap-3 lg:gap-4 group shrink-0">
+            <img src="logo.png" alt="andtech" class="h-9 lg:h-11 w-auto object-contain">
+            <span class="hidden lg:inline-block h-6 w-px bg-border-light"></span>
+            <span class="hidden lg:inline-block whitespace-nowrap text-base font-medium tracking-widest text-gray-600 group-hover:text-accent-green transition">
+                АНАСТАСИЯ АНДРЕЕВА
+            </span>
+        </a>
+
+        <!-- Десктопное меню -->
+        <nav class="hidden md:flex items-center gap-5 lg:gap-8 text-sm lg:text-base font-medium text-text-dark">
+            <a href="#principles" class="hover:text-accent-green transition">Принципы</a>
+            <a href="#stages" class="hover:text-accent-green transition">Этапы</a>
+            <a href="#calculator" class="hover:text-accent-green transition">Калькулятор</a>
+            <a href="#contacts" class="hover:text-accent-green transition">Контакты</a>
+        </nav>
+
+        <!-- Кнопка бургер-меню для телефонов -->
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="md:hidden p-2 -mr-2 text-text-dark hover:text-accent-green transition">
+            <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Выезжающая боковая панель для телефонов -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden md:hidden">
+        <!-- Полупрозрачное затемнение фона -->
+        <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-xs"></div>
+        
+        <!-- Сама боковая шторка справа -->
+        <div class="fixed top-0 right-0 bottom-0 w-72 max-w-[80vw] bg-primary-bg border-l border-border-light p-6 flex flex-col justify-between shadow-xl">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-border-light">
+                    <span class="text-sm font-medium tracking-wider text-gray-500">АНАСТАСИЯ АНДРЕЕВА</span>
+                    <button id="mobile-menu-close" type="button" aria-label="Закрыть меню" class="p-1 text-text-dark hover:text-accent-green transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <nav class="mt-6 flex flex-col gap-5 text-lg font-medium text-text-dark">
+                    <a href="#principles" class="mobile-link hover:text-accent-green transition">Принципы</a>
+                    <a href="#stages" class="mobile-link hover:text-accent-green transition">Этапы</a>
+                    <a href="#calculator" class="mobile-link hover:text-accent-green transition">Калькулятор</a>
+                    <a href="#contacts" class="mobile-link hover:text-accent-green transition">Контакты</a>
+                </nav>
+            </div>
+
+            <a href="https://t.me/anastasiandreeva1" target="_blank" class="mobile-link w-full py-3 px-4 rounded-lg bg-accent-green text-white text-center font-medium hover:opacity-95 transition">
+                Написать в Telegram
+            </a>
         </div>
-    </header>
+    </div>
+</header>
+
+
 
     <!-- Hero Section -->
     <section class="relative overflow-hidden py-24 md:py-32">
@@ -362,11 +412,11 @@
                             class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
                             Telegram
                         </a>
-                        <a href="https://wa.me/anastasiandreeva1" target="_blank"
+                        <a href="https://wa.me/79934934298" target="_blank" 
                             class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
                             WhatsApp
                         </a>
-                        <a href="mailto:anastasiandreevapro@gmail.com"
+                        <a href="mailto:anastasiandreevapro@gmail.com" 
                             class="px-8 py-4 border border-text-dark rounded-md hover:bg-text-dark hover:text-primary-bg transition font-medium">
                             Почта
                         </a>
@@ -394,6 +444,22 @@
     </section>
 
     <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const menuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu(show) {
+            mobileMenu.classList.toggle('hidden', !show);
+            document.body.style.overflow = show ? 'hidden' : '';
+        }
+
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        menuBackdrop.addEventListener('click', () => toggleMenu(false));
+        mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
         // Configuration
         const CONFIG = {
             categories: [
